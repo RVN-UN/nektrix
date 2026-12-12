@@ -30,7 +30,7 @@ const GENERATORS = [
 const SOCIAL_PLATFORMS = [
   { key: "youtube", label: "YouTube", icon: "i-youtube" },
   { key: "tiktok", label: "TikTok", icon: "i-tiktok" },
-  { key: "instagram", label: "Instagram", icon: "i-instagram" },
+  { key: "coin", label: "Coin", icon: "i-coin" },
   { key: "whatsapp", label: "WhatsApp", icon: "i-whatsapp" }
 ];
 
