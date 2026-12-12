@@ -194,3 +194,29 @@ a { color: inherit; }
   .hero h1 { letter-spacing: 3px; }
   .gen-card { padding: 20px; }
 }
+
+/* FIX: Profile Image & Fallback */
+[hidden] {
+  display: none !important;
+}
+
+.avatar-wrap {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  margin: 0 auto 16px;
+}
+
+.avatar-wrap img,
+.avatar-wrap .avatar-fallback {
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatar-wrap .avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
