@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="XyraCosmetic Generator — buat, kelola, dan ekspor Cosmetic Add-on Minecraft Bedrock Edition (.mcaddon) langsung dari browser.">
+<meta name="theme-color" content="#0c0a10">
+<title>XyraCosmetic Generator v3 — System-Locked Identity</title>
+<link rel="icon" type="image/png" href="Icon Pack/logo_96.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== SVG icon sprite ===== -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 3L12 4l4.5 7L21 8l-1.6 10.2a1 1 0 0 1-1 .8H5.6a1 1 0 0 1-1-.8L3 8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="4" r="1.4" fill="currentColor"/><circle cx="3" cy="8" r="1.4" fill="currentColor"/><circle cx="21" cy="8" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-wings" viewBox="0 0 24 24"><path d="M12 6v12M12 8C9 4.5 5 3.5 2 4c.5 3 2 5.5 4.5 7C4.5 11.5 3 12.5 2 14c2.5 1 5.5.8 8-1M12 8c3-3.5 7-4.5 10-4-.5 3-2 5.5-4.5 7 2 .5 3.5 1.5 4.5 3-2.5 1-5.5.8-8-1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tail" viewBox="0 0 24 24"><path d="M4 4c0 6 3 9 8 10 4 .8 6 2.5 6 6M18 20l2.5-2.5M18 20l-2.8-1.2M18 20l1-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 4l2.2.6M4 4l.6 2.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-boot" viewBox="0 0 24 24"><path d="M7 3h6v7l5.2 3.1a3 3 0 0 1 1.8 2.9V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4l4-3V3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3 17h17M7 7h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14.5 6.5l3 3" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 .9h8a1 1 0 0 0 1-.9L18 7M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3L2 20h20L12 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.4 9.2a2.7 2.7 0 0 1 5.3.7c0 1.8-2.7 2.3-2.7 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.8 2.6 4 5.6 4 9s-1.2 6.4-4 9c-2.8-2.6-4-5.6-4-9s1.2-6.4 4-9z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 18l5-5 3 3 4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.5l8.5 4.9v9.2L12 21.5l-8.5-4.9V7.4L12 2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 12l8.5-4.6M12 12L3.5 7.4M12 12v9.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z" fill="currentColor"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 9l3 3-3 3M13 15h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6l8-3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-package" viewBox="0 0 24 24"><path d="M12 2.5l8.5 4.9v9.2L12 21.5l-8.5-4.9V7.4L12 2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3.5 7.4L12 12l8.5-4.6M12 12v9.5M7.7 5l8.6 4.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18.3 10 3.8 3.8 0 0 1 17.5 18H7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 13.5l2 2 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5l5 5M4 20h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2.5h8l5 5V21a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 21V3a.5.5 0 0 1 .5-.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 2.5v5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ===== Header ===== -->
+<header class="topbar">
+  <div class="brand">
+    <img id="brandLogo" class="brand-logo" src="Icon Pack/logo_96.png" alt="XyraCosmetic logo" width="42" height="42">
+    <div class="brand-text">
+      <span class="brand-name">Xyra<span class="accent">Cosmetic</span></span>
+      <span class="brand-sub" data-i18n="app.tagline">Generator Add-on Minecraft Bedrock</span>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <span id="saveState" class="save-state" data-state="saved">
+      <svg class="ic"><use href="#i-cloud"/></svg><span id="saveStateText" data-i18n="save.saved">Tersimpan</span>
+    </span>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <svg class="ic"><use href="#i-globe"/></svg>
+      <button id="langId" class="lang-btn" type="button">ID</button>
+      <button id="langEn" class="lang-btn" type="button">EN</button>
+    </div>
+    <button id="btnHelp" class="icon-btn" type="button" data-i18n-title="nav.help" title="Bantuan">
+      <svg class="ic"><use href="#i-help"/></svg>
+    </button>
+    <button id="btnReset" class="icon-btn danger" type="button" data-i18n-title="nav.reset" title="Reset proyek">
+      <svg class="ic"><use href="#i-refresh"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ===== Main ===== -->
+<main class="layout">
+  <section class="workspace" aria-label="Cosmetic slots">
+    <div class="workspace-head">
+      <div>
+        <h1 class="page-title"><svg class="ic title-ic"><use href="#i-grid"/></svg><span data-i18n="slots.title">Slot Cosmetic</span></h1>
+        <p class="page-sub" data-i18n="slots.subtitle">21 slot per kategori — sama persis dengan tampilan UI di dalam game.</p>
+      </div>
+      <div class="stat-chips">
+        <span class="chip"><svg class="ic"><use href="#i-sparkles"/></svg><b id="statTotal">0</b>&nbsp;<span data-i18n="stats.cosmetics">cosmetic</span></span>
+        <span class="chip"><svg class="ic"><use href="#i-package"/></svg><b id="statSize">0 KB</b></span>
+      </div>
+    </div>
+
+    <div id="emptyHint" class="empty-hint" hidden>
+      <svg class="ic big"><use href="#i-sparkles"/></svg>
+      <div>
+        <strong data-i18n="empty.title">Belum ada cosmetic</strong>
+        <p data-i18n="empty.body">Klik slot kosong atau tombol (+) untuk menambahkan cosmetic pertama kamu.</p>
+      </div>
+    </div>
+
+    <nav id="catTabs" class="cat-tabs" role="tablist" aria-label="Kategori"></nav>
+    <div id="slotGrid" class="slot-grid" role="tabpanel"></div>
+
+    <p class="grid-hint"><svg class="ic"><use href="#i-info"/></svg><span data-i18n="slots.hint">Nomor slot menentukan urutan cosmetic pada UI dalam game (halaman 1–21 per kategori).</span></p>
+  </section>
+
+  <!-- ===== Sidebar ===== -->
+  <aside class="sidebar">
+    <section class="card">
+      <h2 class="card-title"><svg class="ic"><use href="#i-package"/></svg><span data-i18n="project.title">Proyek Add-on</span></h2>
+      <label class="field locked">
+        <span class="field-label"><svg class="ic lock-ic"><use href="#i-shield"/></svg><span data-i18n="project.name">Nama Add-on</span></span>
+        <input id="packName" type="text" readonly tabindex="-1" aria-readonly="true">
+      </label>
+      <label class="field locked">
+        <span class="field-label"><svg class="ic lock-ic"><use href="#i-shield"/></svg><span data-i18n="project.desc">Deskripsi</span></span>
+        <textarea id="packDesc" rows="2" readonly tabindex="-1" aria-readonly="true"></textarea>
+      </label>
+      <label class="field locked">
+        <span class="field-label"><svg class="ic lock-ic"><use href="#i-shield"/></svg><span data-i18n="project.author">Author</span></span>
+        <input id="packAuthor" type="text" readonly tabindex="-1" aria-readonly="true">
+      </label>
+      <button id="btnManifest" class="btn ghost sm block" type="button">
+        <svg class="ic"><use href="#i-code"/></svg><span data-i18n="project.editManifest">Edit Manifest</span>
+      </button>
+      <p class="mini-note"><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="project.manifestNote">Identitas pack (nama, deskripsi, pembuat) dikunci sistem — tidak dapat diubah. Versi & min_engine_version bisa diatur lewat Editor Manifest; UUID/modul/dependensi otomatis.</span></p>
+    </section>
+
+    <section class="card export-card">
+      <h2 class="card-title"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="export.title">Ekspor</span></h2>
+      <ul id="valList" class="val-list"></ul>
+      <button id="btnExport" class="btn primary block lg" type="button">
+        <svg class="ic"><use href="#i-download"/></svg>
+        <span data-i18n="export.download">Download .mcaddon</span>
+      </button>
+      <p class="mini-note center"><span data-i18n="export.contains">Berisi Behavior Pack + Resource Pack siap impor.</span></p>
+    </section>
+
+    <section class="card info-card">
+      <h2 class="card-title"><svg class="ic"><use href="#i-terminal"/></svg><span data-i18n="info.title">Cara Pakai di Game</span></h2>
+      <ol class="steps-mini">
+        <li data-i18n="info.step1">Impor file .mcaddon ke Minecraft Bedrock.</li>
+        <li data-i18n="info.step2">Aktifkan Behavior Pack & Resource Pack di dunia kamu.</li>
+        <li data-i18n="info.step3">Buka menu cosmetic dengan perintah:</li>
+      </ol>
+      <div class="cmd-row"><code>/xyra:cosmetic</code><button class="copy-cmd icon-btn sm" type="button" data-cmd="/xyra:cosmetic" data-i18n-title="info.copy" title="Salin"><svg class="ic"><use href="#i-copy"/></svg></button></div>
+      <div class="cmd-row"><code>/xyra:cosmeticoff</code><button class="copy-cmd icon-btn sm" type="button" data-cmd="/xyra:cosmeticoff" data-i18n-title="info.copy" title="Salin"><svg class="ic"><use href="#i-copy"/></svg></button></div>
+      <table class="map-table">
+        <tbody>
+          <tr><td><svg class="ic cat-ic head"><use href="#i-crown"/></svg><span data-i18n="cat.head">Head</span></td><td data-i18n="map.head">Slot helm</td></tr>
+          <tr><td><svg class="ic cat-ic wings"><use href="#i-wings"/></svg><span data-i18n="cat.wings">Wings</span></td><td data-i18n="map.wings">Slot chestplate</td></tr>
+          <tr><td><svg class="ic cat-ic tail"><use href="#i-tail"/></svg><span data-i18n="cat.tail">Tail</span></td><td data-i18n="map.tail">Slot leggings</td></tr>
+          <tr><td><svg class="ic cat-ic boots"><use href="#i-boot"/></svg><span data-i18n="cat.boots">Boots</span></td><td data-i18n="map.boots">Slot sepatu</td></tr>
+        </tbody>
+      </table>
+      <p class="mini-note"><svg class="ic"><use href="#i-shield"/></svg><span data-i18n="info.armor">Armor asli disimpan otomatis saat cosmetic dipakai, dan kembali saat dilepas — poin armor tetap sama.</span></p>
+    </section>
+  </aside>
+</main>
+
+<footer class="footer">
+  <span>XyraCosmetic Generator <b>v3.0</b> <span class="v2-badge">Identitas Sistem Terkunci</span></span>
+  <span class="dot">•</span>
+  <span data-i18n="footer.offline">100% client-side — tanpa server</span>
+  <span class="dot">•</span>
+  <span data-i18n="footer.pages">Siap GitHub Pages</span>
+</footer>
+
+<!-- ===== Mobile action bar ===== -->
+<div class="mobile-bar">
+  <button id="btnAddMobile" class="btn ghost" type="button"><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="action.add">Tambah</span></button>
+  <button id="btnExportMobile" class="btn primary" type="button"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="export.downloadShort">Download .mcaddon</span></button>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+<noscript><div class="noscript">XyraCosmetic Generator membutuhkan JavaScript. / This tool requires JavaScript.</div></noscript>
+
+<script src="vendor/jszip.min.js"></script>
+<script src="templates.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
