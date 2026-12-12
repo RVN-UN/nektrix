@@ -12,8 +12,8 @@
      whatsapp:  "https://wa.me/6281234567890"
    ============================================================ */
 window.NEKTRIX_SOCIAL = {
-  youtube: "",
-  tiktok: "",
+  youtube: "https://youtube.com/@wx-chan?si=OuX7KUSPYR48e62R",
+  tiktok: "tiktok.com/@revanaja666",
   instagram: "",
-  whatsapp: ""
+  whatsapp: "https://whatsapp.com/channel/0029VaczId8Fi8xjHtPiXq14"
 };
