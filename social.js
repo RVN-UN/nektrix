@@ -13,7 +13,7 @@
    ============================================================ */
 window.NEKTRIX_SOCIAL = {
   youtube: "",
-  tiktok: "tiktok.com/@revanaja666",
+  tiktok: "https://www.tiktok.com/@revanaja666?_r=1&_t=ZS-9C9nMC9gUWE",
   instagram: "https://sociabuzz.com/rvnaja/tribe",
   whatsapp: "https://whatsapp.com/channel/0029VaczId8Fi8xjHtPiXq14"
 };
