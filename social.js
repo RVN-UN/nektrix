@@ -14,6 +14,6 @@
 window.NEKTRIX_SOCIAL = {
   youtube: "https://youtube.com/@wx-chan?si=OuX7KUSPYR48e62R",
   tiktok: "tiktok.com/@revanaja666",
-  instagram: "",
+  coin: "https://sociabuzz.com/rvnaja/tribe",
   whatsapp: "https://whatsapp.com/channel/0029VaczId8Fi8xjHtPiXq14"
 };
