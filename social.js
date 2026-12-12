@@ -12,7 +12,7 @@
      whatsapp:  "https://wa.me/6281234567890"
    ============================================================ */
 window.NEKTRIX_SOCIAL = {
-  tiktok: "tiktok.com/@revanaja666",
+  youtube: "tiktok.com/@revanaja666",
   tiktok: "tiktok.com/@revanaja666",
   coin: "https://sociabuzz.com/rvnaja/tribe",
   whatsapp: "https://whatsapp.com/channel/0029VaczId8Fi8xjHtPiXq14"
