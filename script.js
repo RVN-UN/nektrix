@@ -28,7 +28,7 @@ const GENERATORS = [
 
 /* ---------- social platforms (official glyphs in index.html sprite) ---------- */
 const SOCIAL_PLATFORMS = [
-  { key: "tiktok", label: "YouTube", icon: "i-tiktok" },
+  { key: "youtube", label: "YouTube", icon: "i-youtube" },
   { key: "tiktok", label: "TikTok", icon: "i-tiktok" },
   { key: "coin", label: "Coin", icon: "i-coin" },
   { key: "whatsapp", label: "WhatsApp", icon: "i-whatsapp" }
