@@ -23,6 +23,15 @@ const GENERATORS = [
     icon: "assets/skincore.png",
     desc: "Generator skin pemain Minecraft Bedrock — ukuran wide/slim, slot tanpa batas, texture & model kustom.",
     keywords: "skin player wide slim steve alex texture skincore"
+  },
+  {
+    id: "nektrixstore",
+    name: "Nektrix Store",
+    tag: "Store",
+    href: "nektrixstore/index.html",
+    icon: "assets/store.png",
+    desc: "Store addon Minecraft Bedrock — temukan dan beli berbagai addon pilihan dengan mudah, cepat, dan aman.",
+    keywords: "Minecraft Bedrock Addon Store — Discover and purchase a variety of selected addons easily, quickly, and securely."
   }
 ];
 
