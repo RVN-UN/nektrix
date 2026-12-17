@@ -22,7 +22,7 @@
 const NS = "xyra_cos";                       // addon item namespace
 const SLOTS_PER_CATEGORY = 21;               // 7 x 3 grid, matches in-game UI
 const MAX_FILE_BYTES = 4 * 1024 * 1024;      // 4 MB per uploaded file
-const PACK_VERSION = [1, 0, 0];
+const PACK_VERSION = [1, 0, 1];             // version bump for the repaired exported packs
 const MIN_ENGINE = [1, 26, 0];               // matches proven XyraCosmetic reference
 const SCRIPT_MODULES = [
   { module_name: "@minecraft/server", version: "2.1.0" },
@@ -99,8 +99,8 @@ const I18N = {
     "nav.help": "Bantuan", "nav.reset": "Reset proyek",
     "save.saved": "Tersimpan", "save.saving": "Menyimpan…", "save.error": "Gagal menyimpan",
     "slots.title": "Slot Cosmetic",
-    "slots.subtitle": "21 slot per kategori — sama persis dengan tampilan UI di dalam game.",
-    "slots.hint": "Nomor slot menentukan urutan cosmetic pada UI dalam game (halaman 1–21 per kategori).",
+    "slots.subtitle": "21 slot per kategori — tampil sebagai grid 7 × 3 di dalam game.",
+    "slots.hint": "Nomor slot menentukan posisi cosmetic di menu dalam game.",
     "slots.addAria": "Tambah cosmetic di slot {n}",
     "stats.cosmetics": "cosmetic",
     "empty.title": "Belum ada cosmetic",
@@ -188,6 +188,7 @@ const I18N = {
     "val.noModel": "“{name}”: model belum ada",
     "val.badModel": "“{name}”: model tidak valid",
     "val.badAnim": "“{name}”: animation tidak valid",
+    "val.badSlot": "“{name}”: nomor slot harus antara 1 dan 21",
     "val.dupSlot": "Slot {slot} ({cat}) dipakai lebih dari sekali",
     "val.dupSlug": "Nama mirip: identifier dibuat unik otomatis ({id})",
     "val.catFull": "Kategori {cat} melebihi 21 cosmetic",
@@ -246,8 +247,8 @@ const I18N = {
     "nav.help": "Help", "nav.reset": "Reset project",
     "save.saved": "Saved", "save.saving": "Saving…", "save.error": "Save failed",
     "slots.title": "Cosmetic Slots",
-    "slots.subtitle": "21 slots per category — exactly like the in-game UI.",
-    "slots.hint": "Slot numbers determine cosmetic order in the in-game UI (page 1–21 per category).",
+    "slots.subtitle": "21 slots per category — shown in a 7 × 3 grid in-game.",
+    "slots.hint": "Slot numbers determine cosmetic positions in the in-game menu.",
     "slots.addAria": "Add cosmetic in slot {n}",
     "stats.cosmetics": "cosmetics",
     "empty.title": "No cosmetics yet",
@@ -335,6 +336,7 @@ const I18N = {
     "val.noModel": "“{name}”: model missing",
     "val.badModel": "“{name}”: invalid model",
     "val.badAnim": "“{name}”: invalid animation",
+    "val.badSlot": "“{name}”: slot number must be between 1 and 21",
     "val.dupSlot": "Slot {slot} ({cat}) used more than once",
     "val.dupSlug": "Similar names: identifiers made unique automatically ({id})",
     "val.catFull": "Category {cat} exceeds 21 cosmetics",
@@ -587,16 +589,16 @@ function attachableJson(identifier, category, id, geoId, anim) {
 
 function buildRegistryFile(list, lang, templates) {
   const tpl = templates["bp/scripts/data/cosmetics.js.tpl"];
-  const raw = list.map(c => ({ id: c.id, category: c.category, name: c.name }));
+  const raw = list.map(c => ({ id: c.id, category: c.category, name: c.name, slot: c.slot }));
   const names = lang === "en"
     ? { head: "HATS & MASKS", wings: "WINGS", tail: "TAILS", boots: "BOOTS" }
     : { head: "TOPI & TOPENG", wings: "SAYAP", tail: "EKOR", boots: "SEPATU" };
   return tpl
-    .replace("__RAW__", JSON.stringify(raw, null, 2))
     .replace('"__CAT_HEAD__"', JSON.stringify(names.head))
     .replace('"__CAT_WINGS__"', JSON.stringify(names.wings))
     .replace('"__CAT_TAIL__"', JSON.stringify(names.tail))
-    .replace('"__CAT_BOOTS__"', JSON.stringify(names.boots));
+    .replace('"__CAT_BOOTS__"', JSON.stringify(names.boots))
+    .replace("__RAW__", () => JSON.stringify(raw, null, 2));
 }
 
 function buildLangFile(list, fullName, desc) {
@@ -732,6 +734,7 @@ function validateProject(state) {
     if (!c.model) err("val.noModel", { name: label });
     else { try { parseModel(c.model.text); } catch { err("val.badModel", { name: label }); } }
     if (c.animation) { try { parseAnimation(c.animation.text); } catch { err("val.badAnim", { name: label }); } }
+    if (!Number.isInteger(c.slot) || c.slot < 1 || c.slot > SLOTS_PER_CATEGORY) err("val.badSlot", { name: label });
     const sk = `${c.category}:${c.slot}`;
     if (seenSlot.has(sk)) err("val.dupSlot", { slot: c.slot, cat: c.category });
     seenSlot.add(sk);
@@ -1547,9 +1550,10 @@ function openEditor({ mode, cosmetic, category, slot }) {
       b.innerHTML = `<svg class="ic"><use href="#${cat.icon}"/></svg><span>${esc(t("cat." + cat.id))}</span>`;
       b.addEventListener("click", () => {
         if (draft.category === cat.id) return;
-        draft.category = cat.id;
         const free = firstFreeSlot(cat.id, isEdit ? draft.uid : undefined);
-        draft.slot = free ?? draft.slot;
+        if (free === null) { toast(t("err.catFull", { cat: t("cat." + cat.id) }), "warn"); return; }
+        draft.category = cat.id;
+        draft.slot = free;
         renderSeg(); renderSlotOptions(); updateBadge();
       });
       segRoot.appendChild(b);
@@ -1562,7 +1566,7 @@ function openEditor({ mode, cosmetic, category, slot }) {
     const used = usedSlots(draft.category, isEdit ? draft.uid : undefined);
     slotSel.innerHTML = "";
     for (let s = 1; s <= SLOTS_PER_CATEGORY; s++) {
-      if (used.has(s) && s !== draft.slot) continue;
+      if (used.has(s)) continue;
       const o = document.createElement("option");
       o.value = String(s);
       o.textContent = t("misc.slot", { n: s });
