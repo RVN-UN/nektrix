@@ -1,5 +1,5 @@
 window.NEKTRIX_CONFIG = {
-  whatsappNumber: "+62 896-3589-0502", // <-- ISI NOMOR WHATSAPP ADMIN DI SINI
+  whatsappNumber: "0895320699792", // <-- ISI NOMOR WHATSAPP ADMIN DI SINI
   defaultLanguage: "id", // "id" atau "en"
   currency: "IDR",
   demoCatalog: true,
