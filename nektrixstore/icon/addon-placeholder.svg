@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Addon icon"><defs>
+<filter id="shadow" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="0" dy="9" stdDeviation="7" flood-color="#000000" flood-opacity=".4"/></filter>
+<radialGradient id="glow"><stop stop-color="#b42b48" stop-opacity=".23"/><stop offset="1" stop-color="#b42b48" stop-opacity="0"/></radialGradient>
+<linearGradient id="blade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f48696"/><stop offset=".4" stop-color="#bf354e"/><stop offset="1" stop-color="#681a31"/></linearGradient>
+<linearGradient id="egg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a277d2"/><stop offset="1" stop-color="#45315e"/></linearGradient>
+<linearGradient id="lamp" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe3a1"/><stop offset="1" stop-color="#c78238"/></linearGradient>
+<radialGradient id="warm"><stop stop-color="#df9943" stop-opacity=".21"/><stop offset="1" stop-color="#df9943" stop-opacity="0"/></radialGradient>
+</defs><ellipse cx="120" cy="209" rx="67" ry="12" fill="#000" opacity=".22"/><polygon points="57.65,155.00 120.00,191.00 120.00,141.00 57.65,105.00" fill="#8d344d"/><polygon points="182.35,155.00 120.00,191.00 120.00,141.00 182.35,105.00" fill="#5a233a"/><polygon points="120.00,69.00 182.35,105.00 120.00,141.00 57.65,105.00" fill="#ca566b"/></svg>
