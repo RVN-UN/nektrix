@@ -11,7 +11,7 @@ window.NEKTRIX_CONFIG = {
 window.NEKTRIX_ADDONS = [
   {
     id: "aurelium",
-    name: "Aurelium Skills",
+    name: "Aurelium Skills BE",
     price: 5000,
     category: "survival",
     description: {
